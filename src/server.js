@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import documentRoutes from './routes/documents.js';
+import auditRoutes from './routes/audit.js';
 
 dotenv.config();
 const app = express();
@@ -15,6 +16,7 @@ app.use(express.static('public'));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/documents', documentRoutes);
+app.use('/api/audit', auditRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`TrustVault running on port ${PORT}`));

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustVault — Secure Document Vault</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🔒 TrustVault</div>
+    <div id="user-bar" class="hidden">
+      <span id="user-email"></span>
+      <button id="logout-btn" class="btn btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="card auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active">Login</button>
+        <button id="tab-signup" class="tab">Create Account</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="name-group" class="field hidden">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Bhavani Kodali" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password (min 6 chars)</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="auth-submit" class="btn btn-primary full">Login</button>
+      </form>
+    </section>
+
+    <!-- Vault Dashboard -->
+    <section id="dashboard-section" class="hidden">
+      <!-- Upload Card -->
+      <div class="card">
+        <h2>Upload Sensitive Document</h2>
+        <form id="upload-form" class="upload-row">
+          <input type="text" id="doc-title" placeholder="Document Title (optional)" />
+          <input type="file" id="doc-file" accept=".pdf,.txt,.png,.jpg,.jpeg" required />
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+        <small class="muted">Allowed: PDF, TXT, PNG, JPG (Max 10MB). Stored outside public web root.</small>
+      </div>
+
+      <!-- Owned Documents -->
+      <div class="card">
+        <h2>My Documents (Owner)</h2>
+        <div id="owned-list" class="doc-list"></div>
+      </div>
+
+      <!-- Shared With Me -->
+      <div class="card">
+        <h2>Shared With Me</h2>
+        <div id="shared-list" class="doc-list"></div>
+      </div>
+
+      <!-- Audit Log -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Tamper-Evident Audit Log</h2>
+          <div>
+            <button id="verify-chain-btn" class="btn btn-secondary">Verify SHA-256 Chain</button>
+            <button id="refresh-audit-btn" class="btn btn-secondary">Refresh</button>
+          </div>
+        </div>
+        <div id="chain-status" class="chain-banner hidden"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Time</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Document</th>
+                <th>Entry Hash</th>
+              </tr>
+            </thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share Modal -->
+  <div id="share-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="section-header">
+        <h3 id="modal-doc-title">Share Document</h3>
+        <button id="close-modal-btn" class="btn btn-secondary">✕</button>
+      </div>
+      <form id="share-form" class="upload-row">
+        <input type="email" id="share-email" required placeholder="Recipient email" />
+        <select id="share-perm">
+          <option value="view">View Only (No Download)</option>
+          <option value="download">View & Download</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Grant Access</button>
+      </form>
+      <h4>Active Permissions</h4>
+      <div id="active-shares-list"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
