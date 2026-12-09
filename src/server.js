@@ -19,6 +19,8 @@ app.use('/api/documents', documentRoutes);
 app.use('/api/audit', auditRoutes);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`TrustVault running on port ${PORT}`));
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => console.log(`TrustVault running on port ${PORT}`));
+}
 
 export default app;
